@@ -1,0 +1,46 @@
+class Solution {
+public:
+bool check(vector<int> &have, vector<int>&needed){ 
+    for(int i = 0; i<26; i++){
+        if(have[i] != needed[i]){
+            return false;
+        }
+        
+    }
+    return true;
+}
+
+    bool checkInclusion(string s1, string s2) {
+        int k = s1.size();
+        int n = s2.size();
+        if(k>n){
+            return false;
+        }
+        int high = k-1;
+        int low = 0;
+        vector<int>have(26,0);
+        vector<int>needed(26,0);
+        for(int i = 0; i <= high; i++){
+            have[s2[i] - 'a']++;
+        }
+        for(int i =0; i<k; i++){
+            needed[s1[i] - 'a']++;
+        }
+
+        if(check(have,needed)){
+            return true;
+        }
+        while(high<n-1){
+            have[s2[low] - 'a']--;
+            low++;
+            high++;
+            
+            have[s2[high] - 'a']++;
+            if(check(have,needed)){
+            return true;
+            }
+        }
+     return false;
+
+    }
+};
