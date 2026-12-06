@@ -1,0 +1,44 @@
+class Solution {
+public:
+ bool check(vector<int>& freq1, vector<int>& freq2){
+    for(int i = 0; i < 26; i++){
+        if(freq1[i] != freq2[i]){
+            return false;
+        }
+    }
+    return true;
+ }
+    vector<int> findAnagrams(string s, string p) {
+        int n = s.size();
+        int m = p.size();
+        vector<int>freq1(26,0);
+        vector<int>freq2(26,0);
+        vector<int>ans;
+
+        if(m>n) return ans;
+
+        for(int i = 0; i < m; i++){
+            freq1[p[i]-'a']++;
+        }
+
+        for(int i = 0; i < m; i++){
+            freq2[s[i]-'a']++;
+        } 
+
+        int low = 0, k = p.size();
+        int high = k-1;
+        while(high < n){
+            if(check(freq1, freq2)){
+            ans.push_back(low);
+        }
+            freq2[s[low]-'a']--;
+            low++;
+            high++;
+            if(high<n){
+            freq2[s[high] -'a']++;
+            }
+            
+        }
+        return ans;
+    }
+};
